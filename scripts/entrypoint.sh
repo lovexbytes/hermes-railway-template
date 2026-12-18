@@ -20,27 +20,11 @@ is_true() {
 }
 
 validate_platforms() {
-  local count=0
-
-  if [[ -n "${TELEGRAM_BOT_TOKEN:-}" ]]; then
-    count=$((count + 1))
-  fi
-
-  if [[ -n "${DISCORD_BOT_TOKEN:-}" ]]; then
-    count=$((count + 1))
-  fi
-
   if [[ -n "${SLACK_BOT_TOKEN:-}" || -n "${SLACK_APP_TOKEN:-}" ]]; then
     if [[ -z "${SLACK_BOT_TOKEN:-}" || -z "${SLACK_APP_TOKEN:-}" ]]; then
       echo "[bootstrap] ERROR: Slack requires both SLACK_BOT_TOKEN and SLACK_APP_TOKEN." >&2
       exit 1
     fi
-    count=$((count + 1))
-  fi
-
-  if [[ "$count" -lt 1 ]]; then
-    echo "[bootstrap] ERROR: Configure at least one platform: Telegram, Discord, or Slack." >&2
-    exit 1
   fi
 }
 
