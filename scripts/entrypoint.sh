@@ -137,6 +137,20 @@ configure_agent_cache_memory_limit() {
   hermes config set agent.agent_cache.memory_high_mb "$value"
 }
 
+configure_webapp() {
+  # Railway sets RAILWAY_PUBLIC_DOMAIN only after the user adds a public domain: that is the opt-in.
+  # Hermes refuses to bind a non-loopback Webapp without a sign-in provider, so no credential check here.
+  # shortcut: public_url always follows RAILWAY_PUBLIC_DOMAIN, add an override if a second custom domain must win.
+  if [[ -z "${RAILWAY_PUBLIC_DOMAIN:-}" ]]; then
+    return 0
+  fi
+
+  echo "[bootstrap] Enabling Hermes Webapp (Hermes Mobile/Desktop) at https://${RAILWAY_PUBLIC_DOMAIN}"
+  hermes config set webapp.enabled true
+  hermes config set webapp.host 0.0.0.0
+  hermes config set webapp.public_url "https://${RAILWAY_PUBLIC_DOMAIN}"
+}
+
 validate_platforms
 
 # The official s6 image restarts the last-running gateway before this script runs.
@@ -145,6 +159,7 @@ hermes gateway stop >/dev/null 2>&1 || true
 
 migrate_legacy_messaging_cwd
 configure_agent_cache_memory_limit
+configure_webapp
 
 echo "[bootstrap] Writing runtime env to ${ENV_FILE}"
 {
