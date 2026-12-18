@@ -7,7 +7,7 @@ Deploy [Hermes Agent](https://github.com/NousResearch/hermes-agent) to Railway a
 ## Deploy
 
 1. Click **Deploy on Railway**.
-2. Optional: configure Telegram, Discord, or Slack in Railway Variables (or use only the [Hermes Mobile app](#hermes-mobile)) with `TELEGRAM_BOT_TOKEN`, `DISCORD_BOT_TOKEN`, or both `SLACK_BOT_TOKEN` and `SLACK_APP_TOKEN`. The container exits at boot only when one Slack token is set without the other. Provider variables are optional.
+2. Optional: configure Telegram, Discord, or Slack in Railway Variables with `TELEGRAM_BOT_TOKEN`, `DISCORD_BOT_TOKEN`, or both `SLACK_BOT_TOKEN` and `SLACK_APP_TOKEN`. The container exits at boot only when one Slack token is set without the other. Without a messaging platform, use the [Hermes Mobile app](#hermes-mobile). Provider variables are optional.
 3. If you configured a platform, add your user ID to its allowlist.
 4. Deploy. If using Hermes OAuth, complete the provider login through Railway SSH, then send your bot a message.
 
