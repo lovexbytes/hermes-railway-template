@@ -7,7 +7,7 @@ Deploy [Hermes Agent](https://github.com/NousResearch/hermes-agent) to Railway a
 ## Deploy
 
 1. Click **Deploy on Railway**.
-2. Optional: configure Telegram, Discord, or Slack in Railway Variables with `TELEGRAM_BOT_TOKEN`, `DISCORD_BOT_TOKEN`, or both `SLACK_BOT_TOKEN` and `SLACK_APP_TOKEN`. The container exits at boot only when one Slack token is set without the other. Provider variables are optional.
+2. Optional: configure Telegram, Discord, or Slack in Railway Variables (or use only the [Hermes Mobile app](#hermes-mobile)) with `TELEGRAM_BOT_TOKEN`, `DISCORD_BOT_TOKEN`, or both `SLACK_BOT_TOKEN` and `SLACK_APP_TOKEN`. The container exits at boot only when one Slack token is set without the other. Provider variables are optional.
 3. If you configured a platform, add your user ID to its allowlist.
 4. Deploy. If using Hermes OAuth, complete the provider login through Railway SSH, then send your bot a message.
 
@@ -52,6 +52,25 @@ Existing deployments with `HERMES_GIT_REF` continue to build Hermes directly fro
 This compatibility path is deprecated, is not maintained against new Hermes releases, and will not receive compatibility updates. If you pin `HERMES_GIT_REF`, expect build or runtime problems as upstream dependencies and packaging change over time. New and existing deployments should use a published `HERMES_IMAGE_VERSION` instead.
 
 Legacy source builds fetch GitHub during uncached Railway builds and may fail with `429 Too Many Requests` when GitHub rate-limits build traffic. Retrying immediately may hit the same limit. Prefer the official-image path to avoid cloning Hermes during the build.
+
+## Hermes Mobile
+
+The [Hermes Mobile](https://hermesagent.com/mobile) and Hermes Desktop apps connect to the gateway Webapp on port `9120`. The Webapp stays off until the service has a public domain, so a deployment without a domain exposes nothing.
+
+1. Check that `HERMES_DASHBOARD_SESSION_TOKEN` is set in Railway Variables. New deployments from the template get a generated value. For an older deployment, add a long random value yourself, for example from `openssl rand -hex 32`.
+2. In the service **Settings → Networking**, generate a domain with target port `9120`, then redeploy.
+3. In the app, tap **Connect Self-Hosted Server**, enter `https://<your-domain>` with no port, select **Token**, paste the token, and tap **Connect**.
+
+![Hermes Mobile connection steps](docs/mobile/connect-steps.jpg)
+
+At boot, when `RAILWAY_PUBLIC_DOMAIN` is set, the entrypoint sets `webapp.enabled`, `webapp.host: 0.0.0.0`, and `webapp.public_url` to that domain. Hermes refuses to serve the Webapp without a sign-in provider, so a domain without the token gives no access.
+
+Security notes:
+
+- The token gives full control of the agent, including its terminal and the provider keys in the environment. Treat it like a password.
+- To rotate it, change the variable and redeploy. To close public access, remove the domain.
+- Do not use `HERMES_DASHBOARD_BASIC_AUTH_*` (username and password) on a public domain; upstream discourages it for internet-facing hosts.
+- For sign-in with a Nous account instead of a static token, see upstream [Webapp Authentication](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/webapp-auth.md). This template does not set `dashboard.trusted_proxies`, and that path is not tested on Railway.
 
 ## Updating Hermes
 
