@@ -48,10 +48,15 @@ The [Hermes Mobile](https://hermesagent.com/mobile) app connects to the Hermes g
 
 1. In Railway, open the service **Variables** and copy the generated `HERMES_DASHBOARD_SESSION_TOKEN`.
 2. Open **Settings → Networking**, generate a domain with target port `9120`, and redeploy.
-3. In the app, tap **Connect Self-Hosted Server**.
-4. Enter `https://<your-domain>` with no port, select **Token**, paste the token, and tap **Connect**.
 
-![Hermes Mobile: tap Connect Self-Hosted Server, then enter the Railway domain and the session token](https://raw.githubusercontent.com/lovexbytes/hermes-railway-template/main/docs/mobile/connect-steps.jpg)
+Then, in the app (the numbers match the image):
+
+1. Tap **Connect Self-Hosted Server**.
+2. In **Address**, enter `https://<your-domain>` with no port. Ignore the `:9120` in the placeholder.
+3. Select **Token**.
+4. Paste the token into **Session token**, then tap **Connect**.
+
+![Hermes Mobile connection steps 1 to 4](https://raw.githubusercontent.com/lovexbytes/hermes-railway-template/main/docs/mobile/connect-steps.jpg)
 
 The token gives full control of your agent. Keep it secret, change the variable and redeploy to rotate it, and remove the domain to close public access. For sign-in with a Nous account instead of a token, see [Webapp Authentication](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/webapp-auth.md).
 

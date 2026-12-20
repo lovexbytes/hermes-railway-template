@@ -59,7 +59,13 @@ The [Hermes Mobile](https://hermesagent.com/mobile) and Hermes Desktop apps conn
 
 1. Check that `HERMES_DASHBOARD_SESSION_TOKEN` is set in Railway Variables. New deployments from the template get a generated value. For an older deployment, add a long random value yourself, for example from `openssl rand -hex 32`.
 2. In the service **Settings → Networking**, generate a domain with target port `9120`, then redeploy.
-3. In the app, tap **Connect Self-Hosted Server**, enter `https://<your-domain>` with no port, select **Token**, paste the token, and tap **Connect**.
+
+Then, in the app (the numbers match the image):
+
+1. Tap **Connect Self-Hosted Server**.
+2. In **Address**, enter `https://<your-domain>` with no port. Ignore the `:9120` in the placeholder.
+3. Select **Token**.
+4. Paste the token into **Session token**, then tap **Connect**.
 
 ![Hermes Mobile connection steps](docs/mobile/connect-steps.jpg)
 
