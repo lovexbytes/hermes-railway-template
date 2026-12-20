@@ -46,15 +46,14 @@ Set `HERMES_IMAGE_VERSION` to `latest`, `main`, or a published release tag such 
 
 The [Hermes Mobile](https://hermesagent.com/mobile) app connects to the Hermes gateway over HTTPS. Public access is off until you add a domain.
 
-1. In Railway, open the service **Variables** and copy the generated `HERMES_DASHBOARD_SESSION_TOKEN`.
-2. Open **Settings → Networking**, generate a domain with target port `9120`, and redeploy.
+In Railway, open the service **Settings → Networking**, generate a domain with target port `9120`, and redeploy.
 
 Then, in the app (the numbers match the image):
 
 1. Tap **Connect Self-Hosted Server**.
-2. In **Address**, enter `https://<your-domain>` with no port. Ignore the `:9120` in the placeholder.
+2. Copy the value of `RAILWAY_PUBLIC_DOMAIN` from Railway **Variables** into **Address**, with `https://` in front.
 3. Select **Token**.
-4. Paste the token into **Session token**, then tap **Connect**.
+4. Copy the value of `HERMES_DASHBOARD_SESSION_TOKEN` from Railway **Variables** into **Session token** with no changes, then tap **Connect**.
 
 ![Hermes Mobile connection steps 1 to 4](https://raw.githubusercontent.com/lovexbytes/hermes-railway-template/main/docs/mobile/connect-steps.jpg)
 
