@@ -145,6 +145,12 @@ configure_webapp() {
     return 0
   fi
 
+  # Feature probe by exit code: Hermes without the gateway Webapp has no `webapp` subcommand (v0.21.0 exits 2).
+  if ! hermes webapp --help >/dev/null 2>&1; then
+    echo "[bootstrap] WARNING: this Hermes version has no gateway Webapp, so Hermes Mobile cannot connect. Set HERMES_IMAGE_VERSION to latest or v1.0.8 and redeploy." >&2
+    return 0
+  fi
+
   echo "[bootstrap] Enabling Hermes Webapp (Hermes Mobile/Desktop) at https://${RAILWAY_PUBLIC_DOMAIN}"
   hermes config set webapp.enabled true
   hermes config set webapp.host 0.0.0.0

@@ -38,13 +38,15 @@ New deployments use the official image and default to:
 HERMES_IMAGE_VERSION=latest
 ```
 
-Set `HERMES_IMAGE_VERSION` to `latest`, `main`, or a published release tag such as `v2026.8.31`. Use a release tag for reproducible deployments.
+Set `HERMES_IMAGE_VERSION` to `latest`, `main`, or a published release tag such as `v1.0.8`. Use a release tag for reproducible deployments.
 
 `HERMES_GIT_REF` is deprecated but remains available for existing deployments. Any non-empty value takes precedence over `HERMES_IMAGE_VERSION` and builds directly from a Git tag, branch, or commit SHA. This legacy path can encounter GitHub `429 Too Many Requests` errors during uncached Railway builds. Remove `HERMES_GIT_REF` and use `HERMES_IMAGE_VERSION` to avoid cloning Hermes during deployment.
 
 ### Connect Hermes Mobile
 
 The [Hermes Mobile](https://hermesagent.com/mobile) app connects to the Hermes gateway over HTTPS. Public access is off until you add a domain.
+
+Hermes Mobile needs a recent Hermes image. Keep `HERMES_IMAGE_VERSION` at `latest`, or pin `v1.0.8` or newer; older tags have no gateway Webapp and ignore these settings.
 
 In Railway, open the service **Settings → Networking**, generate a domain with target port `9120`, and redeploy.
 
