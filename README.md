@@ -63,9 +63,9 @@ The [Hermes Mobile](https://hermesagent.com/mobile) and Hermes Desktop apps conn
 Then, in the app (the numbers match the image):
 
 1. Tap **Connect Self-Hosted Server**.
-2. In **Address**, enter `https://<your-domain>` with no port. Ignore the `:9120` in the placeholder.
+2. Copy the value of `RAILWAY_PUBLIC_DOMAIN` from Railway **Variables** into **Address**, with `https://` in front.
 3. Select **Token**.
-4. Paste the token into **Session token**, then tap **Connect**.
+4. Copy the value of `HERMES_DASHBOARD_SESSION_TOKEN` from Railway **Variables** into **Session token** with no changes, then tap **Connect**.
 
 ![Hermes Mobile connection steps](docs/mobile/connect-steps.jpg)
 
