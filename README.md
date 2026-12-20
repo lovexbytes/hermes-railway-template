@@ -35,14 +35,14 @@ OpenAI Codex subscribers can deploy with `TELEGRAM_BOT_TOKEN` (and their allowli
 
 Template-specific variables:
 
-- `HERMES_IMAGE_VERSION` — Docker image tag from the fixed `nousresearch/hermes-agent` repository. Defaults to `latest`. Valid examples include `latest`, `main`, and published release tags such as `v2026.8.31`. A branch or commit SHA works only if upstream published a Docker image with that exact tag.
+- `HERMES_IMAGE_VERSION` — Docker image tag from the fixed `nousresearch/hermes-agent` repository. Defaults to `latest`. Valid examples include `latest`, `main`, and published release tags such as `v1.0.8`. A branch or commit SHA works only if upstream published a Docker image with that exact tag.
 - `HERMES_GIT_REF` — deprecated source-build compatibility option. Any non-empty value takes precedence over `HERMES_IMAGE_VERSION` and may be a Git tag, branch, or commit SHA.
 - `AGENT_CACHE_MEMORY_HIGH_MB` — optional positive integer mapped to `agent.agent_cache.memory_high_mb` before startup.
 
 For reproducible deployments, use a published release tag rather than mutable `latest` or `main`:
 
 ```env
-HERMES_IMAGE_VERSION=v2026.8.31
+HERMES_IMAGE_VERSION=v1.0.8
 ```
 
 ### Deprecated source-build compatibility
@@ -56,6 +56,8 @@ Legacy source builds fetch GitHub during uncached Railway builds and may fail wi
 ## Hermes Mobile
 
 The [Hermes Mobile](https://hermesagent.com/mobile) and Hermes Desktop apps connect to the gateway Webapp on port `9120`. The Webapp stays off until the service has a public domain, so a deployment without a domain exposes nothing.
+
+Hermes Mobile needs a recent Hermes image. Keep `HERMES_IMAGE_VERSION` at `latest`, or pin `v1.0.8` or newer; older tags have no gateway Webapp and ignore these settings.
 
 1. Check that `HERMES_DASHBOARD_SESSION_TOKEN` is set in Railway Variables. New deployments from the template get a generated value. For an older deployment, add a long random value yourself, for example from `openssl rand -hex 32`.
 2. In the service **Settings → Networking**, generate a domain with target port `9120`, then redeploy.
@@ -124,7 +126,7 @@ Review the plan before applying it.
 # Official image
 
 docker build \
-  --build-arg HERMES_IMAGE_VERSION=v2026.8.31 \
+  --build-arg HERMES_IMAGE_VERSION=v1.0.8 \
   -t hermes-railway-template .
 
 # Deprecated source build
